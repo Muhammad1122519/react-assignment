@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Digital Tasbeeh</title>
+    
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function TasbeehApp() {
+            // State: count variable aur usay update karne wala function
+            const [count, setCount] = useState(0);
+
+            return (
+                <div className="flex flex-col items-center justify-center min-h-screen">
+                    <div className="bg-gray-800 p-10 rounded-3xl shadow-2xl text-center border-2 border-green-500">
+                        <h2 className="text-gray-400 uppercase tracking-widest text-sm mb-4">Digital Tasbeeh</h2>
+                        
+                        {/* Massive Number: Data drives this UI! */}
+                        <div className="text-9xl font-bold my-8 text-green-400">
+                            {count}
+                        </div>
+
+                        <div className="flex gap-4">
+                            {/* Count Button */}
+                            <button 
+                                onClick={() => setCount(count + 1)}
+                                className="bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-2xl font-bold text-xl active:scale-90 transition-transform"
+                            >
+                                Count
+                            </button>
+
+                            {/* Reset Button */}
+                            <button 
+                                onClick={() => setCount(0)}
+                                className="bg-red-500 hover:bg-red-600 text-white px-10 py-4 rounded-2xl font-bold text-xl active:scale-90 transition-transform"
+                            >
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <p className="mt-8 text-gray-500 italic">
+                        React is watching the 'count' state and updating the DOM automatically.
+                    </p>
+                </div>
+            );
+        }
+
+        // React ko root element mein render karna
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<TasbeehApp />);
+    </script>
+
+</body>
+</html>
